@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="header-area">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light">
+          <a class="navbar-brand" href="/">
+           <img src="{{url_for('static',filename='images/logo.png')}}">
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+           <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+           <ul class="navbar-nav mr-auto">
+             <li class="nav-item active">
+               <a class="nav-link" href="home">Products <span class="sr-only">(current)</span></a>
+             </li>
+              {% if current_user.is_authenticated %}
+              <li class="nav-item">
+                <a href="{{url_for('home')}}" class="nav-link"> Shop Now</a>
+              </li>
+              {% else %}
+              <li class="nav-item">
+               <a href="{{url_for('customerRegister')}}" class="nav-link">Sign Up</a>
+             </li>
+              <li class="nav-item">
+               <a href="{{url_for('login')}}" class="nav-link">login</a>
+             </li>
+             <li class="nav-item">
+              <a href="{{url_for('register_seller')}}" class="nav-link">Want to Sale?</a>
+            </li>
+             {% endif %}
+         </div>
+       </nav>
+      
+     </div>
+   </header>
+   {% endblock content %}
+   <!---============== END OF NAV BAR ==================-->

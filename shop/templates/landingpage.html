@@ -1,0 +1,642 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'landing_navbar.html' %}
+ 
+ <!--====== SLIDER PART START ======-->
+
+
+ <!--====== SLIDER PART START ======-->
+
+ <section id="home" class="slider-area pt-100">
+  <div class="container-fluid position-relative">
+    <div class="slider-active">
+      <div class="single-slider">
+        <div class="slider-bg">
+          <div class="row no-gutters align-items-center ">
+            <div class="col-lg-4 col-md-5">
+              <div class="slider-product-image d-none d-md-block">
+                <img src="{{url_for('static',filename='images/slider/1.png')}}" alt="Slider">
+                <div class="slider-discount-tag">
+                  <p>-50% <br> OFF</p>
+                </div>
+              </div> <!-- slider product image -->
+            </div>
+            <div class="col-lg-8 col-md-7">
+              <div class="slider-product-content">
+                <h1 class="slider-title mb-10" data-animation="fadeInUp" data-delay="0.3s">
+                  <span>Books Movies</span> and <span>Music</span>
+                </h1>
+                <p class="mb-25" data-animation="fadeInUp" data-delay="0.9s">"My thoughts are stars
+                  that I cannot fathom into constellations." <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-
+                  Augustus Waters</p>
+                <a class="main-btn" href="signUp.html" data-animation="fadeInUp" data-delay="1.5s">Shop
+                  Now <i class="bi bi-chevron-right"></i></a>
+              </div> <!-- slider product content -->
+            </div>
+          </div> <!-- row -->
+        </div> <!-- container -->
+      </div> <!-- single slider -->
+
+      <div class="single-slider">
+        <div class="slider-bg">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-4 col-md-5">
+              <div class="slider-product-image d-none d-md-block">
+                <img src="{{url_for('static',filename='images/slider/2.png')}}" alt="Slider">
+                <div class="slider-discount-tag">
+                  <p>-20% <br> OFF</p>
+                </div>
+              </div> <!-- slider product image -->
+            </div>
+            <div class="col-lg-8 col-md-7">
+              <div class="slider-product-content">
+                <h1 class="slider-title mb-10" data-animation="fadeInUp" data-delay="0.3s">
+                  <span>Top</span> Deal! is <span>Here</span>
+                </h1>
+                <p class="mb-25" data-animation="fadeInUp" data-delay="0.9s">"Never forget what you
+                  are. The rest of the world will not. Wear it like an armor and it can never be
+                  used to hurt you." <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Tyrion Lannister</p>
+                <a class="main-btn" href="user.html" data-animation="fadeInUp"
+                  data-delay="1.5s">Explore
+                  More <i class="bi bi-chevron-right"></i></a>
+              </div> <!-- slider product content -->
+            </div>
+          </div> <!-- row -->
+        </div> <!-- container -->
+      </div> <!-- single slider -->
+
+      <div class="single-slider">
+        <div class="slider-bg">
+          <div class="row no-gutters align-items-center">
+            <div class="col-lg-4 col-md-5">
+              <div class="slider-product-image d-none d-md-block">
+                <img src="{{url_for('static',filename='images/slider/3.png')}}" alt="Slider">
+                <div class="slider-discount-tag">
+                  <p>FREE<br> QUOTE</p>
+                </div>
+              </div> <!-- slider product image -->
+            </div>
+            <div class="col-lg-8 col-md-7">
+              <div class="slider-product-content">
+                <h1 class="slider-title mb-10" data-animation="fadeInUp" data-delay="0.3s">
+                  <span>Get</span> a Free <span>Quote</span>
+                </h1>
+                <p class="mb-25" data-animation="fadeInUp" data-delay="0.9s">"We're fallin' apart,
+                  still we hold together." <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - The Chainsmokers
+                </p>
+                <a class="main-btn" href="logIn.html" data-animation="fadeInUp"
+                  data-delay="1.5s">Discover Shop <i class="bi bi-chevron-right"></i></a>
+              </div> <!-- slider product content -->
+            </div>
+          </div> <!-- row -->
+        </div> <!-- container -->
+      </div> <!-- single slider -->
+    </div> <!-- slider active -->
+    <div class="slider-social">
+      <div class="row justify-content-end">
+        <div class="col-lg-7 col-md-6">
+          <ul class="social text-right">
+            <li><a href="https://www.facebook.com/profile.php?id=61553774716196"><i class="bi bi-facebook"></i></a></li>
+            <li><a href="#"><i class="bi bi-instagram"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div> <!-- container fluid -->
+</section>
+
+<!--====== SLIDER PART ENDS ======-->
+
+<!--====== DISCOUNT PRODUCT PART START ======-->
+
+<section id="home" class="discount-product pt-100">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="single-discount-product mt-30">
+          <div class="product-image">
+            <img src="{{url_for('static',filename='images/discount-product/product-1.png')}}" alt="Product">
+          </div> <!-- product image -->
+          <div class="product-content">
+            <h4 class="content-title mb-15">High-quality Movies <br> For You</h4>
+            <a href="collectionMovies.html"><i class="lni-chevron-right"></i></a>
+          </div> <!-- product content -->
+        </div> <!-- single discount product -->
+      </div>
+      <div class="col-lg-6">
+        <div class="single-discount-product mt-30">
+          <div class="product-image">
+            <img src="{{url_for('static',filename='images/discount-product/product-2.png')}}" alt="Product">
+          </div> <!-- product image -->
+          <div class="product-content">
+            <h4 class="content-title mb-15">Hot Offer <br> Discount up to 50%</h4>
+            <a href="collectionEbooks.html"><i class="lni-chevron-right"></i></a>
+          </div> <!-- product content -->
+        </div> <!-- single discount product -->
+      </div>
+    </div> <!-- row -->
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="single-discount-product mt-30">
+          <div class="product-image">
+            <img src="{{url_for('static',filename='images/discount-product/product-3.png')}}" alt="Product">
+          </div> <!-- product image -->
+          <div class="product-content">
+            <h4 class="content-title mb-15">High-quality Books <br> For You</h4>
+            <a href="collectionBooks.html"><i class="lni-chevron-right"></i></a>
+          </div> <!-- product content -->
+        </div> <!-- single discount product -->
+      </div>
+      <div class="col-lg-6">
+        <div class="single-discount-product mt-30">
+          <div class="product-image">
+            <img src="{{url_for('static',filename='images/discount-product/product-4.png')}}" alt="Product">
+          </div> <!-- product image -->
+          <div class="product-content">
+            <h4 class="content-title mb-15">Hot Offer <br> Discount up to 50%</h4>
+            <a href="collectionMusic.html"> <i class="lni-chevron-right"></i></a>
+          </div> <!-- product content -->
+        </div> <!-- single discount product -->
+      </div>
+    </div> <!-- row -->
+  </div> <!-- container -->
+</section>
+<!--====== DISCOUNT PRODUCT PART ENDS ======-->
+
+  <!--====== SERVICES PART START ======-->
+
+  <section id="home" class="services-area pt-125 pb-130">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="section-title pb-30">
+            <h5 class="mb-15">Our Story</h5>
+            <h3 class="title mb-15">Uncover the Magic of <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Entertainment
+            </h3>
+            <p>"As an IT professionals, we embarked on a journey through the digital realm, where every line
+              of code held the potential to unlock new possibilities and shape the future of technology."
+            </p>
+          </div> <!-- section title -->
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="services-left mt-45">
+            <div class="services">
+              <img src="{{url_for('static', filename='images/services/services.jpg')}}" alt="">
+            </div> <!-- services btn -->
+          </div> <!-- services left -->
+        </div>
+        <div class="col-lg-6">
+
+          <div class="services-right mt-30">
+            <div class="row justify-content-center">
+
+              <div class="col-md-6 col-sm-6">
+                <div class="single-services text-center">
+                  <div class="services-icon">
+                 <i class="bi bi-grid"></i>
+                  </div>
+                  <div class="services-content mt-20">
+                    <h5 class="title mb-10">E-commerce Features</h5>
+                    <p>Integration of essential e-commerce features like product management,
+                      shopping carts, and secure payment processing.</p>
+                  </div>
+                </div> <!-- single services -->
+
+                <div class="single-services text-center mt-30">
+                  <div class="services-icon">
+                  <i class="bi bi-window-fullscreen"></i>
+                  </div>
+                  <div class="services-content mt-20">
+                    <h5 class="title mb-10">Responsive Design</h5>
+                    <p>Ensure that the UI is responsive, meaning it adapts seamlessly to different screen sizes and
+                      devices, such as smartphones and desktops.</p>
+                  </div>
+                </div> <!-- single services -->
+              </div>
+
+              <div class="thirdservice col-md-6 col-sm-6">
+                <div class="single-services text-center mt-30">
+                  <div class="services-icon">
+                    <i class="bi bi-piggy-bank"></i>
+                  </div>
+                  <div class="services-content mt-20">
+                    <h5 class="title mb-10">Payment Processing</h5>
+                    <p>Set up a secure payment gateway to accept online payments. Popular options
+                      include PayPal, Gcash and Credit card. The handling of financial transactions.</p>
+                  </div>
+                </div> <!-- single services -->
+
+                <div class="single-services text-center mt-30">
+                  <div class="services-icon">
+                    <i class="bi bi-chat-square-quote"></i>
+                  </div>
+                  <div class="services-content mt-30">
+                    <h5 class="title mb-20">Customer Support</h5>
+                    <p>Give support for technical inquiries, issues, and assistance related to the builder and ecommerce platform. Ensuring positive experience.&nbsp;</p>
+                  </div>
+                </div>
+              </div> <!-- single services -->
+            </div>
+          </div> <!-- row -->
+        </div> <!-- services right -->
+      </div>
+    </div> <!-- row -->
+    </div> <!-- container -->
+  </section>
+
+  <!--====== SERVICES PART ENDS ======-->
+
+  <!--====== SHOWCASE PART START ======-->
+
+  <section id="home" class="showcase-area pt-100 pb-130">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="showcase-title pt-25">
+            <h2 class="title">Showcase</h2>
+          </div> <!-- showcase title -->
+        </div>
+        <div class="col-lg-6">
+          <div class="showcase-title pt-25">
+            <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;Welcome to our
+              e-commerce wonderland, where you'll find a world of stories, melodies, and cinematic
+              adventures. Dive into our treasure collection of books, movies, and music, all of which have
+              been carefully selected to take you to different places and emotions. Whether
+              you're looking for information, entertainment, or a heartfelt serenade, the online shops are
+              overflowing with options. Come explore and let your imagination run free in our world of
+              words, images, and music.</p>
+          </div> <!-- showcase title -->
+        </div>
+      </div> <!-- row -->
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="showcase-active mt-65">
+            <div class="single-showcase">
+              <img src="{{url_for('static', filename='images/showcase/t-1.png')}}" alt="Testimonial">
+              <a class="main-btn" style="pointer-events: none;">Full Preview</a>
+            </div> <!-- single showcase -->
+            <div class="single-showcase">
+              <img src="{{url_for('static', filename='images/showcase/t-2.png')}}" alt="Testimonial">
+              <a class="main-btn" style="pointer-events: none;">Full Preview</a>
+            </div> <!-- single showcase -->
+            <div class="single-showcase">
+              <img src="{{url_for('static', filename='images/showcase/t-3.png')}}" alt="Testimonial">
+              <a class="main-btn" style="pointer-events: none;">Full Preview</a>
+            </div> <!-- single showcase -->
+            <div class="single-showcase">
+              <img src="{{url_for('static', filename='images/showcase/t-4.png')}}" alt="Testimonial">
+              <a class="main-btn" style="pointer-events: none;">Full Preview</a>
+            </div> <!-- single showcase -->
+          </div> <!-- showcase active -->
+        </div>
+      </div> <!-- container -->
+  </section>
+
+  <!--====== SHOWCASE PART ENDS ======-->
+
+  <!--====== TEAM PART START ======-->
+
+  <section id="home" class="team-area pt-125 pb-130">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="section-title text-center pb-25">
+            <h3 class="title mb-15">Our Expert Team</h3>
+            <p>"Our expert team, made up of experienced professionals, led the way in all things tech
+              with their knowledge and expertise."</p>
+          </div> <!-- section title -->
+        </div>
+      </div> <!-- row -->
+      <div class="row justify-content-center">
+        <div class="col-lg-3 col-md-6 col-sm-8">
+          <div class="single-temp text-center mt-30">
+            <div class="team-image">
+              <img src="{{url_for('static', filename='images/Team/team1.png')}}" alt="Team">
+            </div>
+            <div class="team-content mt-30">
+              <h4 class="title mb-10"><a href="#">RC Mae Delgado</a></h4>
+              <span>Web Developer</span>
+              <ul class="social mt-15">
+                <li><a href="https://www.facebook.com/rcmaedomenic.sumalinogdelgado/"><i class="bi bi-facebook"></i></a></i>
+              </ul>
+            </div>
+          </div> <!-- single temp -->
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-8">
+          <div class="single-temp text-center mt-30">
+            <div class="team-image">
+              <img src="{{url_for('static', filename='images/Team/team3.png')}}" alt="Team">
+            </div>
+            <div class="team-content mt-30">
+              <h4 class="title mb-10"><a href="#">Kathleen Catiil</a></h4>
+              <span>Graphic Designer</span>
+              <ul class="social mt-15">
+                <li><a href="https://www.facebook.com/kathleencatiil18/"><i class="bi bi-facebook"></i></a></i>
+
+              </ul>
+            </div>
+          </div> <!-- single temp -->
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-8">
+          <div class="single-temp text-center mt-30">
+            <div class="team-image">
+              <img src="{{url_for('static', filename='images/Team/team4.png')}}" alt="Team">
+            </div>
+            <div class="team-content mt-30">
+              <h4 class="title mb-10"><a href="#">Johnuel Pructo</a></h4>
+              <span>Business Manager</span>
+              <ul class="social mt-15">
+                <li><a href="https://www.facebook.com/johnuel.pructo"><i class="bi bi-facebook"></i></a></i>
+              </ul>
+            </div>
+          </div> <!-- single temp -->
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-8">
+          <div class="single-temp text-center mt-30">
+            <div class="team-image">
+              <img src="{{url_for('static', filename='images/Team/team2.png')}}" alt="Team">
+            </div>
+            <div class="team-content mt-30">
+              <h4 class="title mb-10"><a>Christian Tancio</a></h4>
+              <span>Media Director</span>
+              <ul class="social mt-15">
+                <li><a href="https://www.facebook.com/kuya.mibog?mibextid=ZbWKwL"><i class="bi bi-facebook"></i></a></li>
+              </ul>
+            </div>
+          </div> <!-- single temp -->
+        </div>
+      </div> <!-- row -->
+    </div> <!-- container -->
+  </section>
+
+  <!--====== TEAM PART ENDS ======-->
+
+  <!--====== TESTIMONIAL PART START ======-->
+
+  <section id="home" class="testimonial-area pt-200">
+    <div class="testimonial-bg bg_cover" style="background-image: url({{ url_for('static', filename='images/testimonial/ts-bg.png') }})">
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5 col-md-8">
+          <div class="testimonial-content">
+            <div class="testimonial-active">
+              <div class="single-testimonial">
+                <i class="bi bi-quote"></i>
+                <p class="mb-30">"A haven for movie, music and book enthusiasts".</p>
+                <h6 class="title">RC Mae Domenic Delgado</h6>
+                <span>- Web Developer, Ainsoft Corp.</span>
+              </div> <!-- single testimonial -->
+              <div class="single-testimonial">
+                <i class="bi bi-quote"></i>
+                <p class="mb-30">"Music can change the world because it can change people."</p>
+                <h6 class="title">Kathleen Catiil</h6>
+                <span>- Graphic Designer, Ainsoft Corp.</span>
+              </div> <!-- single testimonial -->
+              <div class="single-testimonial">
+                <i class="bi bi-quote"></i>
+                <p class="mb-30">"Movies are a window to a world of limitless imagination and a door to
+                  the universe of boundless possibilities."</p>
+                <h6 class="title">Christian Jhore Tancio</h6>
+                <span>- Multimedia Director, Ainsoft Corp.</span>
+              </div> <!-- single testimonial -->
+              <div class="single-testimonial">
+                <i class="bi bi-quote"></i>
+                <p class="mb-30">"Books are a timeless portal to countless worlds, where the only limit
+                  is the imagination of the reader."</p>
+                <h6 class="title">Johnuel Pructo</h6>
+                <span>- IT Analyst, Ainsoft Corp.</span>
+              </div> <!-- single testimonial -->
+            </div> <!-- testimonial active -->
+          </div> <!-- testimonial content -->
+        </div>
+        <div class="col-lg-7 col-md-4">
+          <div class="testimonial-play text-right d-none d-md-block">
+            <a class="Video-popup" href="https://www.youtube.com/watch?v=qK4Re_ArS3Q"><i class="bi bi-play-fill"></i></a>
+          </div> <!-- testimonial play -->
+        </div>
+      </div> <!-- row -->
+    </div> <!-- container -->
+  </section>
+
+  <!--====== TESTIMONIAL PART ENDS ======-->
+
+  <!--======  BLOG PART START ======-->
+
+  <section id="home" class="blog-area pt-125">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="section-title text-center pb-25">
+            <h3 class="title mb-15">Shop Reviews</h3>
+            <p>It's a way to make sure you have a good shopping trip!</p>
+          </div> <!-- section title -->
+        </div>
+      </div> <!-- row -->
+      <div class="row justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="single-blog mt-30">
+            <div class="blog-image">
+              <img src="{{url_for('static', filename='images/costumer/b-3.png')}}" alt="Reviews">
+            </div>
+            <div class="blog-content">
+              <div class="content">
+                <h4 class="title"><a href="#">"I enjoyed the Harry Potter movie on CD. It's a magical
+                    adventure that I can watch whenever I want."</a>
+                </h4>
+                <ul class="rating">
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                </ul>
+                <span>23 September, 2023</span>
+              </div>
+              <div class="meta d-flex justify-content-between align-items-center">
+                <div class="meta-admin d-flex align-items-center">
+                  <div class="image">
+                    <a href="#"><img src="{{url_for('static', filename='images/costumer/cost1.png')}}" alt="costumer"></a>
+                  </div>
+                  <div class="admin-title">
+                    <h6 class="title"><a href="#">Jane Doe</a></h6>
+                  </div>
+                </div> <!-- meta admin -->
+                <div class="meta-icon">
+                  <ul>
+                    <li><a href="#"><i class="lni-share"></i></a></li>
+                    <li><a href="#"><i class="lni-heart"></i></a></li>
+                  </ul>
+                </div> <!-- meta icon -->
+              </div> <!-- meta -->
+            </div>
+          </div> <!-- single blog -->
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="single-blog mt-30">
+            <div class="blog-image">
+              <img src="{{url_for('static', filename='images/costumer/b-1.png')}}" alt="costumer">
+            </div>
+            <div class="blog-content">
+              <div class="content">
+                <h4 class="title"><a href="#">Absolutely thrilled with my recent purchase! I ordered
+                    a book and it exceeded all my expectations. </a></h4>
+                <ul class="rating">
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                </ul>
+                <span>25 September, 2023</span>
+              </div>
+              <div class="meta d-flex justify-content-between align-items-center">
+                <div class="meta-admin d-flex align-items-center">
+                  <div class="image">
+                    <a href="#"><img src="{{url_for('static', filename='images/costumer/cost3.png')}}" alt="costumer"></a>
+                  </div>
+                  <div class="admin-title">
+                    <h6 class="title"><a href="#">Deib Lohr Enrile</a></h6>
+                  </div>
+                </div> <!-- meta admin -->
+                <div class="meta-icon">
+                  <ul>
+                    <li><a href="#"><i class="lni-share"></i></a></li>
+                    <li><a href="#"><i class="lni-heart"></i></a></li>
+                  </ul>
+                </div> <!-- meta icon -->
+              </div> <!-- meta -->
+            </div>
+          </div> <!-- single blog -->
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="single-blog mt-30">
+            <div class="blog-image">
+              <img src="{{url_for('static', filename='images/costumer/b-2.png')}}" alt="Reviews">
+            </div>
+            <div class="blog-content">
+              <div class="content">
+                <h4 class="title"><a href="#">"I love this music CD! The songs are great, and it's
+                    perfect for listening in my car."</a></h4>
+                <ul class="rating">
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                  <li><i class="bi bi-star-fill"></i></li>
+                </ul>
+                <span>2 October, 2023</span>
+              </div>
+              <div class="meta d-flex justify-content-between align-items-center">
+                <div class="meta-admin d-flex align-items-center">
+                  <div class="image">
+                    <a href="#"><img src="{{url_for('static', filename='images/costumer/cost2.png')}}" alt="costumer"></a>
+                  </div>
+                  <div class="admin-title">
+                    <h6 class="title"><a style="pointer-events: none;">Mary Lockheart</a></h6>
+                  </div>
+                </div> <!-- meta admin -->
+                 <div class="meta-icon">
+                  <ul>
+                    <li><a href="#"><i class="lni-share"></i></a></li>
+                    <li><a href="#"><i class="lni-heart"></i></a></li>
+                  </ul>
+                </div> <!-- meta icon -->
+              </div> <!-- meta -->
+            </div>
+          </div> <!-- single blog -->
+        </div>
+      </div> <!-- row -->
+    </div> <!-- container -->
+  </section>
+
+  <!--======  BLOG PART ENDS ======-->
+
+  <!--======  Client Part ======-->
+<!--
+  <section id="clients" class="clients section-bg">
+    <div class="container" data-aos="zoom-in">
+
+      <div class="row">
+        <div class="col-5">
+          <img src="images/Clients/lspu_logo.png" class="img-fluid" alt="">
+        </div>
+        <div class="col-5">
+          <img src="images/Clients/ccs.png" class="img-fluid" alt="">
+        </div>
+      </div>
+    </div>
+  </section> End Clients Section -->
+
+
+  <!--====== FOOTER PART START ======-->
+
+  <section id="home" class="footer-area">
+    <div class="container">
+      <div class="footer-widget pt-75 pb-120">
+        <div class="row">
+          <div class="col-lg-3 col-md-5 col-sm-7">
+            <div class="footer-logo mt-40">
+              <a href="#">
+                <img src="{{url_for('static', filename='images/logo.png')}}" alt="Logo">
+              </a>
+              <p class="mt-10">Shop smart, Shop with us.</p>
+              <ul class="footer-social mt-25">
+                <li><a href="https://www.facebook.com/profile.php?id=61553774716196"><i class="bi bi-facebook"></i></a></li>
+              </ul>
+            </div> <!-- footer logo -->
+          </div>
+          <div class="col-lg-2 col-md-3 col-sm-5">
+            <div class="footer-link mt-50">
+              <h5 class="f-title">Help</h5>
+              <ul>
+                <li><a href="#blog">Reviews</a></li>
+                <li><a href="terms_of_serviceIndex.html">Privacy Policy</a></li>
+              </ul>
+            </div> <!-- footer link -->
+          </div>
+          <div class="col-lg-4 col-md-5 col-sm-7">
+            <div class="footer-info mt-50">
+              <h5 class="f-title">Contact Info</h5>
+              <ul>
+                <li>
+                  <div class="single-footer-info mt-20">
+                    <span>Phone :</span>
+                    <div class="footer-info-content">
+                      <p>+6398 1098 1691</p>
+                    </div>
+                  </div> <!-- single footer info -->
+                </li>
+                <li>
+                  <div class="single-footer-info mt-20">
+                    <span>Email :</span>
+                    <div class="footer-info-content">
+                      <p>trimediatech.creatives@gmail.com</p>
+                    </div>
+                  </div> <!-- single footer info -->
+                </li>
+                <li>
+                  <div class="single-footer-info mt-20">
+                    <span>Address :</span>
+                    <div class="footer-info-content">
+                      <p>Sta. Cruz, Laguna</p>
+                    </div>
+                  </div> <!-- single footer info -->
+                </li>
+              </ul>
+            </div> <!-- footer link -->
+          </div>
+        </div> <!-- row -->
+      </div> <!-- footer widget -->
+    </div> <!-- container -->
+  </section>
+
+  <!--====== FOOTER PART ENDS ======-->
+
+  <!--====== BACK TO TOP PART START ======-->
+
+  <a href="#" class="back-to-top"><i class="bi bi-chevron-compact-up"></i></a>
+{% endblock content %}
+

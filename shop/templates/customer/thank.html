@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tri Me - Tri-Media Tech Creatives</title>
+     <!--====== Favicon Icon ======-->
+     <link rel="shortcut icon" href="{{url_for('static', filename='images/favicon.png')}}" type="image/png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{url_for('static', filename='css/modal.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='css/bootstrap-icons/bootstrap-icons.min.css')}}" />
+    
+  </head>
+  <body>
+    <section>
+        <a href="{{ url_for('home') }}"><button class="show-modal">Shop</button>
+        <span class="overlay"></span></a>
+
+      <div class="modal-box">
+        <i class="bi bi-check-circle-fill"></i>
+        <h2>Thank you for shopping!</h2>
+
+        <div class="buttons">
+          <button class="close-btn" style="margin: 10px;">Okay</button>
+        </div>
+      </div>
+
+    </section>
+
+    <script>
+      const section = document.querySelector("section"),
+        overlay = document.querySelector(".overlay"),
+        showBtn = document.querySelector(".show-modal"),
+        closeBtn = document.querySelector(".close-btn");
+
+      showBtn.addEventListener("click", () => section.classList.add("active"));
+
+      overlay.addEventListener("click", () =>
+        section.classList.remove("active")
+      );
+
+      closeBtn.addEventListener("click", () =>
+        section.classList.remove("active")
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'products/product_navbar.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<!-- 
+  - custom css link
+-->
+<link rel="stylesheet" href="{{url_for('static', filename='css/userDashboard.css')}}">
+
+<!--====== Animate css ======-->
+<link rel="stylesheet" href="{{url_for('static', filename='css/landingPage_animate.css')}}">
+<link href="{{url_for('static', filename='css/animate.css/animate.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/bootstrap-icons/bootstrap-icons.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/boxicons/css/boxicons.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/glightbox/css/glightbox.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/swiper/swiper-bundle.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/quill/quill.snow.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/landingPage_slick.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/style.css')}}" rel="stylesheet">
+<!---============== END OF NAV BAR ==================-->
+
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="row gx-4 gx-lg-5 align-items-center">
+            <div class="col-md-6"><img class="card-img-top mb-9 mb-md-0" src="{{url_for('static',filename='images/' + product.image_1)}}" alt="{{product.name}}" style="border-radius: 10px;" /></div>
+            <div class="col-md-6">
+                <div class="small mb-1">SKU: BST-498</div>
+                <h3 class="title mb-15">{{product.name}}<sup>&reg;</sup></h3>
+                <div class="fs-5 mb-5">
+                    <span class="text-decoration-line-through" style="font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 1rem;font-weight: 600;">₱{{product.price}}</span>
+                    {% if product.discount > 0 %}
+                    <span>Discount: {{product.discount}} % </span>
+                    {% endif %}
+                </div>
+                <p class="mb-25">{{product.desc}}</p>
+                <form action="{{url_for('AddCart')}}" method="post" style="margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;">
+                    <label for="quantity" style=" font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 0.5rem;font-weight: 600;">Quantity: </label>
+                    <input type="number" name="quantity" value="1" min="1" max="{{product.stock}}" style=" width: 70px;padding: 0.5rem;font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 0.5rem;">
+                    {% set colors = product.colors.split(',') %}
+                    <label for="colors" style=" font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 0.5rem;font-weight: 600;">Product Type: </label>
+                    <select name="colors" id="colors" style="width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 0.5rem;">
+                        {% for color in colors %}
+                        {% set col = color.split(':') %}
+                        <option value="{{col[0]}}">{{col[0] | capitalize }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <input type="hidden" name="product_id" value="{{product.id}}">
+                    <button type="submit" class="btn btn-sm btn-warning">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="one-row">
+        <div class="product-det" id="s_image">
+            <img src="{{url_for('static',filename='images/'+ product.image_1)}}" alt="{{product.name}}" width="100" height="100">
+            <img src="{{url_for('static',filename='images/'+ product.image_2)}}" alt="{{product.name}}" width="100" height="100" class="ml-5">
+            <img src="{{url_for('static',filename='images/'+ product.image_3)}}" alt="{{product.name}}" width="100" height="100" class="ml-5">
+        </div>
+    </div>
+   
+</div>
+<hr>
+<script>
+   var b_image = document.getElementById('b_image');
+   var s_image = document.getElementById('s_image').getElementsByTagName('img');
+    for(var i = 0; i < s_image.length; i++){
+
+        s_image[i].addEventListener('click', full_image);
+    }
+    function full_image(){
+        var ImageSRC = this.getAttribute('src');
+        b_image.innerHTML = "<img src=" + ImageSRC + " width='400' height='400'>";
+    }
+</script>
+{% endblock content %}

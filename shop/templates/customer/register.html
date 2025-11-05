@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %} {% include 'landing_navbar.html'
+%}
+<div class="container">
+  <div class="contain"></div>
+  <div class="title-frm">
+    <div class="text-center bg-info p-2 h4">Register</div>
+    <form method="post" action="{{ url_for('customerRegister') }}">
+      {{ form.csrf_token }}
+      <div class="row">
+        {% from "_formhelpers.html" import render_field %}
+        <div class="fill"></div>
+        <div class="column-one">
+          {{ render_field(form.name) }} {{ render_field(form.username) }} {{
+          render_field(form.email) }} {{ render_field(form.password) }} {{
+          render_field(form.confirm) }}
+        </div>
+        <div class="column-two">
+          {{ render_field(form.country) }} {{ render_field(form.city) }} {{
+          render_field(form.contact) }} {{ render_field(form.address) }} {{
+          render_field(form.zipcode) }}
+        </div>
+        <div class="reg-form">
+          <label>
+            <input type="checkbox" id="terms" name="terms" />
+            I agree to the &nbsp;<a href="{{ url_for('terms_conditions') }}"
+              >Terms and Conditions</a
+            >
+          </label>
+        </div>
+        <div class="button-submit">
+          <p><input type="submit" value="Register" class="btn-info" /></p>
+        </div>
+      </div>
+    </form>
+  </div>
+  {% endblock content %}
+</div>

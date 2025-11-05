@@ -1,0 +1,183 @@
+<!-- Favicons -->
+<!-- <link href="{{url_for('static', filename='images/favicon.png')}}" rel="icon"> -->
+
+<!-- 
+    - google font link
+  -->
+<!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
+
+<!-- Vendor CSS Files -->
+<!-- <link href="{{url_for('static', filename='css/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+  <link href="{{url_for('static', filename='css/bootstrap-icons/bootstrap-icons.css')}}" rel="stylesheet">
+  <link href="{{url_for('static', filename='css/boxicons/css/boxicons.min.css')}}" rel="stylesheet">
+  <link href="{{url_for('static', filename='css/quill/quill.snow.css')}}" rel="stylesheet">
+  <link href="{{url_for('static', filename='css/quill/quill.bubble.css')}}" rel="stylesheet">
+  <link href="{{url_for('static', filename='css/remixicon/remixicon.css')}}" rel="stylesheet">
+  <link href="{{url_for('static', filename='js/vendor/simple-datatables/style.css')}}" rel="stylesheet"> -->
+
+<!-- Template Main CSS File -->
+<!-- <link href="{{url_for('static', filename='css/style.css')}}" rel="stylesheet"> -->
+
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{url_for('static', filename='css/register.css')}}"
+/>
+
+<div class="wrapper">
+  <div class="multi_color_border"></div>
+  <div class="top_nav">
+    <div class="left">
+      <div class="logo">
+        <a href="{{url_for('homepage')}}">
+          <img src="{{url_for('static',filename='images/logo.png')}}" />
+        </a>
+      </div>
+      <form
+        class="form-inline my-2 my-lg-0"
+        style="margin-left: -120px"
+        action="{{url_for('result')}}"
+      >
+        <input
+          class="form-control mr-sm-2"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+          name="q"
+        />
+        <button
+          class="bttn btn-outline-success my-2 my-sm-0"
+          type="submit"
+          style="position: absolute"
+        >
+          Search
+        </button>
+      </form>
+    </div>
+    <div class="right">
+      <ul>
+        <li class="nav-item dropdown pe-3">
+          {% if current_user.is_authenticated %}
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link nav-profile d-flex align-items-center pe-0"
+            href="{{ url_for('customer_logout') }}"
+            data-bs-toggle="dropdown"
+          >
+            <i class="fas fa-coins" style="color: #85bb65; font-weight: bold"
+              >{{ current_user.prettier_budget }}</i
+            >
+            {% if current_user.profile %}
+            <img
+              src="{{ url_for('static', filename='images/' + current_user.profile)}}"
+              alt="Profile"
+              class="rounded-circle"
+              style="width: 30px; height: 30px; object-fit: cover"
+            />
+            {% else %}
+            <img
+              src="{{ url_for('static', filename='images/Team/blank-profile.png') }}"
+              alt="Profile"
+              class="rounded-circle"
+              style="width: 30px; height: 30px; object-fit: cover"
+            />
+            {% endif %}
+            <span class="nav-link" style="margin-bottom: -6px"
+              >{{ current_user.name }}</span
+            >
+          </a>
+        </li>
+        <ul>
+          <li class="nav-item">
+            <a href="{{url_for('customer_logout')}}">Log Out</a>
+          </li>
+        </ul>
+
+        <ul>
+          <li class="nav-item">
+            <a
+              href="{{url_for('display_transactions', customer_id=current_user.id)}}"
+              >Transactions</a
+            >
+          </li>
+        </ul>
+
+        <ul>
+          <li class="nav-item">
+            <a href="{{url_for('customer_info', customer_id=current_user.id)}}"
+              >Settings</a
+            >
+          </li>
+        </ul>
+
+        {% else %}
+        <li class="nav-item">
+          <a href="{{url_for('customerRegister')}}" class="nav-link">Sign in</a>
+        </li>
+        <li class="nav-item">
+          <a href="{{url_for('login')}}" class="nav-link">login</a>
+        </li>
+        {% endif %}
+        <li>
+          <a class="getstarted scrollto" href="{{url_for('getCart')}}"
+            ><i class="bi bi-cart"></i>({{ session['Shoppingcart']|length }})</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom_nav">
+    <ul>
+      <li>
+        <a class="nav-link scrollto active" href="{{url_for('home')}}">Home</a>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" role="button" aria-haspopup="true"
+          ><span>Genre &dtrif;</span></a
+        >
+        {% for brand in brands %}
+        <ul>
+          <li>
+            <a href="{{url_for('get_brand', id=brand.id)}}">{{brand.name}}</a>
+          </li>
+        </ul>
+        {% endfor %}
+      </li>
+
+      <li class="dropdown">
+        <a href="#" role="button" aria-haspopup="true"
+          ><span>Category &dtrif;</span></a
+        >
+        {% for category in categories %}
+        <ul>
+          <li>
+            <a href="{{url_for('get_category',id=category.id)}}"
+              >{{category.name}}</a
+            >
+          </li>
+        </ul>
+        {% endfor %}
+      </li>
+
+      <li>
+        <a class="nav-link scrollto" href="#creditbalance">Credit Balance</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- <script src="{{url_for('static',filename='js/main.js')}}"></script>
+
+   <script src="{{url_for('static', filename='js/vendor/apexcharts/apexcharts.min.js')}}"></script>
+   <script src="{{url_for('static', filename='js/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+   <script src="{{url_for('static', filename='js/vendor/chart.js/chart.umd.js')}}"></script>
+     <script src="{{url_for('static', filename='js/vendor/echarts/echarts.min.js')}}"></script>
+     <script src="{{url_for('static', filename='js/vendor/quill/quill.min.js')}}"></script>
+    <script src="{{url_for('static', filename='js/vendor/simple-datatables/simple-datatables.js')}}"></script>
+    <script src="{{url_for('static', filename='js/vendor/tinymce/tinymce.min.js')}}"></script>
+        <script src="{{url_for('static', filename='js/vendor/php-email-form/validate.js')}}"></script> -->

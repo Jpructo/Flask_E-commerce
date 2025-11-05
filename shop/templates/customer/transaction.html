@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Recent Transactions</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/landingPage.css')}}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/register.css')}}"
+    />
+  </head>
+  <body>
+    <h2
+      style="text-align: center; margin-top: 50px; font-size: 50px !important"
+    >
+      Recent Transactions
+    </h2>
+    <ul>
+      {% for transaction in transactions %}
+      <li style="margin: 20px; text-align: center; font-size: large">
+        <strong>Invoice:</strong> {{ transaction.invoice }} -
+        <strong>Status:</strong> {{ transaction.status }} -
+        <strong>Date:</strong> {{ transaction.date_created }} - {% if
+        transaction.expected_arrival %} <strong>Expected Arrival:</strong> {{
+        transaction.expected_arrival }} {% else %}
+        <strong>Expected Arrival:</strong> N/A {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

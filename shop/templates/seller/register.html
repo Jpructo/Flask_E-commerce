@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block content %}
+<link rel="stylesheet" href="{{url_for('static', filename='register.css')}}" />
+
+<div class="container">
+  <div class="contain"></div>
+  <div class="row">
+    <div class="title-fOrm">
+      <div class="text-center bg-info p-2 h4">Register Seller</div>
+      {% from "_formhelpers.html" import render_field %}
+      <form method="post">
+        {{ form.csrf_token }}
+        <div>
+          {{ render_field(form.name) }} {{ render_field(form.username) }} {{
+          render_field(form.email) }} {{ render_field(form.password) }} {{
+          render_field(form.confirm) }}
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="terms" name="terms" />
+            I agree to the &nbsp;<a href="{{ url_for('terms_conditions') }}"
+              >Terms and Conditions</a
+            >
+          </label>
+        </div>
+        <p><input type="submit" value="Register" class="btn-info" /></p>
+      </form>
+    </div>
+    <div class="col-md-3"></div>
+  </div>
+</div>
+{% endblock content %}

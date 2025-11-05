@@ -1,0 +1,293 @@
+{% extends 'base.html' %} {% block content %}
+
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{url_for('static', filename='css/stackpathBootstrap.css')}}"
+/>
+
+<link rel="stylesheet" href="{{url_for('static', filename='register.css')}}" />
+
+<div class="container">
+  <nav
+    class="navbar navbar-expand-lg navbar-light bg-light"
+    style="margin: 10px"
+  >
+    <a class="navbar-brand" href="{{url_for('seller_dash')}}"></a>
+    <img src="{{url_for('static',filename='images/logo.png')}}" />
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item active">
+          <a
+            class="nav-link"
+            style="font-weight: 600"
+            href="{{url_for('seller_dash')}}"
+            >Product <span class="sr-only">(current)</span></a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            style="font-weight: 600"
+            href="{{url_for('brands')}}"
+            >Genre</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            style="font-weight: 600"
+            href="{{url_for('categories')}}"
+            >Category</a
+          >
+        </li>
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            style="font-weight: 600"
+            href="#"
+            id="navbarDropdownMenuLink"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Add Products
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+            <a class="dropdown-item" href="{{url_for('addproduct')}}"
+              >Add product</a
+            >
+            <a class="dropdown-item" href="{{url_for('addbrand')}}"
+              >Add Genre</a
+            >
+            <a class="dropdown-item" href="{{url_for('addcat')}}"
+              >Add Category</a
+            >
+          </div>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            style="font-weight: 600"
+            href="{{url_for('seller_logout')}}"
+            >Log Out</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<!--==========END NAVBAR ==============-->
+<!-- Chart Section -->
+<div>
+  <canvas id="salesChart" width="200" height="100"></canvas>
+</div>
+<div class="card-body pb-0">
+  <h5 style="text-align: center; margin-top: 30px; font-size: 40px !important">
+    View and Edit Inventory <span></span>
+  </h5>
+  {% include '_messages.html' %}
+
+  <!-- Render Sales -->
+  <h6>Sales</h6>
+  <table class="table table-borderless">
+    <thead>
+      <tr>
+        <th scope="col">Sale ID</th>
+        <th scope="col">Product Name</th>
+        <th scope="col">Quantity Sold</th>
+        <th scope="col">Product Price</th>
+        <th scope="col">Total Revenue</th>
+        <th scope="col">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if order_sales %} {% set combined_revenue = 0 %} {% for order_id,
+      order_data in order_sales.items() %} {% set combined_revenue =
+      combined_revenue + order_data['total_revenue'] %} {% for sale in sales if
+      sale.order_id == order_id %}
+      <tr>
+        <td>{{ sale.id }}</td>
+        <td>
+          {{ sale.product.name if sale.product else 'Product Not Available' }}
+        </td>
+        <td>{{ order_data['total_sold'] }}</td>
+        <td>{{ sale.product.price if sale.product else 0 }}</td>
+        <td>{{ sale.amount_paid }}</td>
+        <td>
+          {% if sale.sale_date %} {{ sale.sale_date.strftime('%Y-%m-%d') }} {%
+          else %} No date available {% endif %}
+        </td>
+      </tr>
+      {% endfor %} {% endfor %} {% else %}
+      <tr>
+        <td colspan="6">No sales data available</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <!-- Render Products -->
+  <h6>Products</h6>
+  <table class="table table-borderless">
+    <thead>
+      <tr>
+        <th scope="col">Sr</th>
+        <th scope="col">Image</th>
+        <th scope="col">Name</th>
+        <th scope="col">Price</th>
+        <th scope="col">Discount</th>
+        <th scope="col">Stock</th>
+        <th scope="col">Genre</th>
+        <th scope="col">Edit</th>
+        <th scope="col">Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td>{{loop.index}}</td>
+        <td>
+          <img
+            src="{{url_for('static',filename='images/' + product.image_1)}}"
+            alt="{{product.name}}"
+            width="50"
+            height="50"
+          />
+        </td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.discount }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ product.brand.name}}</td>
+        <td>
+          <a
+            href="{{url_for('updateproduct', id=product.id)}}"
+            class="btn btn-sm btn-primary"
+            >Edit
+          </a>
+        </td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-warning btn-sm"
+            data-toggle="modal"
+            data-target="#exampleModal-{{product.id}}"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <!--============= MODEL ===================-->
+      <div
+        class="modal fade"
+        id="exampleModal-{{product.id}}"
+        tabindex="-1"
+        role="dialog"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">
+                {{product.name }}
+              </h5>
+              <button
+                type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close"
+              >
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p class="text-danger">
+                Are you Sure that you want to delete this Category ({{
+                product.name }})
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <form
+                action="{{url_for('deletecat',id=product.id)}}"
+                method="post"
+              >
+                <button type="submit" class="btn btn-warning">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--==============MODEL ===================-->
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Extracting sales data from the HTML table
+  let salesData = [];
+  let dates = [];
+  let totalRevenue = [];
+
+  // Loop through table rows to collect data
+  document.querySelectorAll("tbody tr").forEach((row) => {
+    let cells = row.querySelectorAll("td");
+    let date = cells[5].innerText; // Assuming date is in the 6th column
+    let revenue = parseFloat(cells[4].innerText.replace("$", "")); // Assuming revenue is in the 5th column
+
+    dates.push(date);
+    totalRevenue.push(revenue);
+  });
+
+  // Chart.js configuration
+  let ctx = document.getElementById("salesChart").getContext("2d");
+  let salesChart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: dates,
+      datasets: [
+        {
+          label: "Total Revenue",
+          data: totalRevenue,
+          backgroundColor: "rgba(54, 162, 235, 0.2)",
+          borderColor: "rgba(54, 162, 235, 1)",
+          borderWidth: 1,
+        },
+      ],
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+</script>
+
+{% endblock content %}

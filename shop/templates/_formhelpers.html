@@ -1,0 +1,21 @@
+{% macro render_field(field, class_=None, placeholder=None, rows=None) %}
+  <div class="form-group">
+    <label for="{{ field.id }}">{{ field.label }}</label>
+    {% if field.type == 'textarea' %}
+      <textarea
+        {% if class_ %}class="{{ class_ }}"{% endif %}
+        {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+        {% if rows %}rows="{{ rows }}"{% endif %}
+        >{{ field() }}</textarea>
+    {% else %}
+      {{ field(class=class_, placeholder=placeholder)|safe }}
+    {% endif %}
+    {% if field.errors %}
+      <ul class="errors">
+        {% for error in field.errors %}
+          <li class="text-danger">{{ error }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endmacro %}

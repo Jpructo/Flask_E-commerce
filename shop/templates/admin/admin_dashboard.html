@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='register.css')}}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='stackpathBootstrap.min.css')}}"
+    />
+
+    <!-- Include necessary CSS and Bootstrap CDN links -->
+    <!-- Include any custom CSS for the dashboard -->
+    <style>
+      @import url("https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fdfdfd;
+        color: #343a40;
+      }
+
+      .col-md-3 {
+        padding: 15px;
+        background-color: #ffffff;
+        border-right: 1px solid #dee2e6;
+      }
+      .list-group-item {
+        margin: 10px;
+        border-radius: 3px;
+        padding: 5px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 5px;
+      }
+
+      .list-group-item:hover {
+        color: #fe7865;
+      }
+
+      .col-md-9 {
+        padding: 20px;
+      }
+
+      h2 {
+        color: #333;
+      }
+
+      .table {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .table th,
+      .table td {
+        padding: 12px;
+        text-align: start;
+      }
+
+      .btn {
+        padding: 6px 12px;
+        border-radius: 3px;
+      }
+
+      .btn-warning {
+        background-color: #fe7865;
+        color: #fff;
+      }
+
+      .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation bar -->
+    <div class="col-md-3">
+      <!-- Sidebar content such as admin actions, links, etc. -->
+      <div class="list-group">
+        <a href="#" class="list-group-item list-group-item-action">Overview</a>
+        <a href="#" class="list-group-item list-group-item-action">Reports</a>
+        <a href="#" class="list-group-item list-group-item-action"
+          >Manage Orders</a
+        >
+        {% if current_user.is_authenticated and current_user.is_admin %}
+        <a
+          href="{{ url_for('admin_dashboard') }}"
+          class="list-group-item list-group-item-action"
+          >Manage Sellers</a
+        >
+        <a
+          href="{{ url_for('admin_logout') }}"
+          class="list-group-item list-group-item-action"
+          >Log Out</a
+        >
+        {% endif %}
+        <!-- Add more sidebar options -->
+      </div>
+    </div>
+    <!-- Main content area -->
+    <div class="col-md-9">
+      <!-- Main dashboard content -->
+      <h2>Welcome, Admin!</h2>
+      <!-- Add widgets, charts, tables, or other content for admin insights -->
+      <!-- Sellers List Section -->
+      <div class="mt-4">
+        <h3>List of Sellers</h3>
+        <table class="table">
+          <!-- Table header -->
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <!-- Table body -->
+          <tbody>
+            {% for seller in sellers %}
+            <tr>
+              <td>{{ seller.name }}</td>
+              <td>{{ seller.email }}</td>
+              <td>
+                <form
+                  method="post"
+                  action="{{ url_for('ban_seller', seller_id=seller.id) }}"
+                >
+                  {% if seller.is_banned %}
+                  <button
+                    type="submit"
+                    name="ban"
+                    value="unban"
+                    class="btn btn-warning"
+                  >
+                    Unban
+                  </button>
+                  {% else %}
+                  <button
+                    type="submit"
+                    name="ban"
+                    value="ban"
+                    class="btn btn-warning"
+                  >
+                    Ban
+                  </button>
+                  {% endif %}
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <!-- Banned Customers List Section -->
+      <div class="mt-4">
+        <h3>List of Banned Customers</h3>
+        <table class="table">
+          <!-- Table header -->
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <!-- Table body -->
+          <tbody>
+            {% for customer in banned_customers %}
+            <tr>
+              <td>{{ customer.name }}</td>
+              <td>{{ customer.email }}</td>
+              <td>
+                <form
+                  method="post"
+                  action="{{ url_for('unban_customer', customer_id=customer.id) }}"
+                >
+                  <button
+                    type="submit"
+                    name="ban"
+                    value="unban"
+                    class="btn btn-warning"
+                  >
+                    Unban
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Include necessary Bootstrap and JavaScript scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Include any custom JavaScript for dashboard functionality -->
+    <script>
+      // Add custom JavaScript for admin dashboard functionality
+      // ...
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+body{
+  background: #fdfdfd;
+}
+.badge {
+    background-color: #fc924b;
+}
+
+.btn {
+  background-color: #fc924b;
+}
+
+.btn:hover {
+  background-color: #66C4DE;
+}

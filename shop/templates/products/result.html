@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'products/product_navbar.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<!-- 
+  - custom css link
+-->
+<link rel="stylesheet" href="{{url_for('static', filename='css/userDashboard.css')}}">
+
+<!--====== Animate css ======-->
+<link rel="stylesheet" href="{{url_for('static', filename='css/landingPage_animate.css')}}">
+<link href="{{url_for('static', filename='css/animate.css/animate.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/bootstrap-icons/bootstrap-icons.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/boxicons/css/boxicons.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/glightbox/css/glightbox.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/swiper/swiper-bundle.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/quill/quill.snow.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/landingPage_slick.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/style.css')}}" rel="stylesheet">
+<div class="container">
+    <div class="row">
+        {% for product in products %}
+      <div class="col-md-3 mt-4">
+        <div class="card">
+            <img src="{{url_for('static', filename='images/' + product.image_1)}}" class="card-img-top" alt="{{product.name}}" height="200" width="200">
+            <div class="card-body">
+                {% if product.discount > 0 %}
+               <h5 style="width:70px!important;height:70px!important;background-color:#66C4DE!important;position:absolute!important;font-weight:700!important;top:20px!important;padding-top:26px!important;text-align:center!important;border-radius:50%!important;font-family:'Poppins',sans-serif !important;font-size: small !important;">Discount {{product.discount}} %</h5>
+                {% endif %}
+              <h5 class="text-center">{{product.name}}</h5>
+              <p class="text-center">Price ₱{{product.price}}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{{url_for('single_page',id=product.id)}}" class="float-left btn btn-sm btn-primary">Details</a>
+                <form action="{{url_for('AddCart')}}" method="post">
+                  <input type="hidden" name="product_id" value="{{product.id}}">
+                  <button type="submit" class="btn btn-sm btn-warning float-right">Add to Cart</button>
+                  <input type="hidden" name="quantity" value="1" min="1" max="20">
+                  {% set colors = product.colors.split(',') %}
+                  <select name="colors" id="colors" style="visibility: hidden;">
+                      {% for color in colors %}
+                      {% set col = color.split(':') %}
+                      <option value="{{col[0]}}">{{col[0] | capitalize }}</option>
+                      {% endfor %}
+                  </select>
+              </form>
+            </div>
+        </div>
+      </div>
+        {% endfor %}
+      </div>
+    </div>
+</div>
+{% endblock content %}
+
+   <!-- Template Main JS File -->
+   <script src="{{url_for('static', filename='js/main.js')}}"></script>
+
+   <!-- Vendor JS Files -->
+   <script src="{{url_for('static', filename='css/purecounter/purecounter_vanilla.js')}}"></script>
+   <script src="{{url_for('static', filename='css/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/glightbox/js/glightbox.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/isotope-layout/isotope.pkgd.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/swiper/swiper-bundle.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/quill/quill.min.js')}}"></script>
+   <script src="https://kit.fontawesome.com/e3bdbb5c7f.js" crossorigin="anonymous"></script>
+   <script src="{{url_for('static', filename='js/vendor_js/landingPagejquery-1.12.4.min.js')}}"></script>

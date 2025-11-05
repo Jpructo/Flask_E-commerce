@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!--====== Required meta tags ======-->
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="description" content="" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <!-- Bootstrap CSS -->
+
+    <!--====== Favicon Icon ======-->
+    <link
+      rel="shortcut icon"
+      href="{{url_for('static', filename='images/favicon.png')}}"
+      type="image/png"
+    />
+
+    <!--====== Bootstrap css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/bootstrap.min.css')}}"
+    />
+
+    <!--====== register css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/register.css')}}"
+    />
+    <!--====== Animate css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/landingPage_animate.css')}}"
+    />
+
+    <!--====== Magnific Popup css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/landingPage_magnific-popup.css')}}"
+    />
+
+    <!--====== Slick css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/landingPage_slick.css')}}"
+    />
+
+    <!--====== Line Icons css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/LineIcons.css')}}"
+    />
+
+    <!--====== Default css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/landingPage_default.css')}}"
+    />
+
+    <!--====== Style css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/landingPage.css')}}"
+    />
+
+    <!--====== Responsive css ======-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/landingPage_responsive.css')}}"
+    />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{url_for('static', filename='css/jquery.nice-number.min.css')}}"
+    />
+
+    <link
+      href="{{url_for('static',filename='css/bootstrap-icons/bootstrap-icons.css')}}"
+      rel="stylesheet"
+    />
+    <link
+      href="{{url_for('static',filename='css/boxicons/css/boxicons.min.css')}}"
+      rel="stylesheet"
+    />
+    <link
+      href="{{url_for('static',filename='css/quill/quill.snow.css')}}"
+      rel="stylesheet"
+    />
+    <link
+      href="{{url_for('static',filename='css/quill/quill.bubble.css')}}"
+      rel="stylesheet"
+    />
+    {% if title %}
+    <title>{{title}}</title>
+    {% else %}
+    <title>Shop</title>
+    {% endif %}
+  </head>
+  <!--====== PRELOADER PART START ======-->
+
+  <div class="preloader">
+    <div class="spin">
+      <div class="cube1"></div>
+      <div class="cube2"></div>
+    </div>
+  </div>
+
+  <body>
+    {% block content %} {% endblock content %}
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <!-- Latest compiled and minified JavaScript -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"
+      integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+      crossorigin="anonymous"
+    ></script>
+
+    <!--====== jquery js ======-->
+    <script src="{{url_for('static', filename='js/jquery-3.4.1.slim.min.js')}}"></script>
+    <script src="{{url_for('static', filename='js/vendor_js/landingPagejquery-1.12.4.min.js')}}"></script>
+
+    <!--====== Bootstrap js ======-->
+    <script src="{{url_for('static', filename='js/landingPage_bootstrap.min.js')}}"></script>
+
+    <!--====== Slick js ======-->
+    <script src="{{url_for('static', filename='js/landingPage_slick.min.js')}}"></script>
+
+    <!--====== Magnific Popup js ======-->
+    <script src="{{url_for('static', filename='js/landingPage_jquery.magnific-popup.min.js')}}"></script>
+
+    <!--====== nav js ======-->
+    <script src="{{url_for('static', filename='js/landingPage_jquery.nav.js')}}"></script>
+
+    <!--====== Nice Number js ======-->
+    <script src="{{url_for('static', filename='js/landingPage_jquery.nice-number.min.js')}}"></script>
+
+    <!--====== Main js ======-->
+    <script src="{{url_for('static', filename='js/landingPage_main.js')}}"></script>
+
+    <script src="{{url_for('static',filename='js/main.js')}}"></script>
+
+    <script src="{{url_for('static',filename='js/vendor/quill/quill.min.js')}}"></script>
+    <script src="{{url_for('static',filename='js/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+    <script src="{{url_for('static',filename='js/vendor/tinymce/tinymce.min.js')}}"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'products/product_navbar.html' %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<!-- 
+  - custom css link
+-->
+<link rel="stylesheet" href="{{url_for('static', filename='css/userDashboard.css')}}">
+
+<!--====== Animate css ======-->
+<link rel="stylesheet" href="{{url_for('static', filename='css/landingPage_animate.css')}}">
+<link href="{{url_for('static', filename='css/animate.css/animate.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/bootstrap-icons/bootstrap-icons.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/boxicons/css/boxicons.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/glightbox/css/glightbox.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/swiper/swiper-bundle.min.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/quill/quill.snow.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/landingPage_slick.css')}}" rel="stylesheet">
+<link href="{{url_for('static', filename='css/style.css')}}" rel="stylesheet">
+
+
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"
+integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+<!-- Optional theme -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css"
+integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+
+<!-- 
+- google font link
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<div class="container mt-4">
+    {% include '_messages.html' %}
+    <div class="row">
+        <div class="col-md-12">
+            Invoice: {{ orders.invoice }}
+            <br>
+            Status: {{ orders.status }}
+            <br>
+            Customer name: {{ customer.name }}
+            <br>
+            Customer email: {{ customer.email }}
+            <br>
+            Customer contact: {{ customer.contact }}
+            <br>
+            <br>
+        <table class="table table-sm">
+            <thead>
+                <th>Sr</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Discount</th>
+                <th>Subtotal</th>
+            </thead>
+            <tbody>
+                {% for key, product in orders.orders.items() %}
+                    {% if product.name is defined and product.price is defined %}
+                        {% set discount = 0 %}
+                        {% if product.discount is defined %}
+                            {% set discount = (product.discount / 100) * product.price|float %}
+                        {% endif %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.type if product.type is defined else 'Type Undefined' }}</td>
+                            <td>₱{{ "%.2f"|format(product.price) }}</td>
+                            <td>{{ product.quantity if product.quantity is defined else 'Quantity Undefined' }}</td>
+                            {% if product.discount is defined %}
+                                <td>{{ product.discount }}% &nbsp; &nbsp; is ₱{{ "%.2f"|format(discount) }}</td>
+                            {% else %}
+                                <td></td>
+                            {% endif %}
+                            {% if product.quantity is defined %}
+                                {% set subTotal = (product.quantity|int * product.price|float) - discount %}
+                                <td>₱{{ "%.2f"|format(subTotal) }}</td>
+                            {% endif %}
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            
+            
+            </tbody>
+        </table>
+        <table class="table table-sm">
+            <tr>
+                <td>   
+                    {% if orders.status =='Paid' %}
+                        <!-- Show Paid message or other content -->
+                        Paid
+                    {% else %}
+                        <form action="{{ url_for('payment') }}" method="POST">
+                            <input type="hidden" name="amount" value="{{ grandTotal }}">
+                            <input type="hidden" name="invoice" value="{{ orders.invoice }}">
+                            <input type="hidden" name="payment_method" value="credits"> <!-- Payment method set to 'credits' -->
+                            <button type="submit" class="btn btn-primary">Pay with Credits</button>
+                        </form>
+                    {% endif %}
+                </td>
+                <td width="35%"></td>
+                <td><h5>Shipping Fee: ₱{{ tax }}</h5></td>
+                <td><h5>Total Fee: ₱{{ grandTotal }}</h5></td>
+                <td> 
+                    <form action="{{ url_for('get_pdf', invoice=orders.invoice) }}" method="post">
+                        <button type="submit" class="btn btn-info">Get PDF</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+   </div>
+</div>
+    
+        
+{% endblock content %}
+
+   <!-- Template Main JS File -->
+   <script src="{{url_for('static', filename='js/main.js')}}"></script>
+
+   <!-- Vendor JS Files -->
+   <script src="{{url_for('static', filename='css/purecounter/purecounter_vanilla.js')}}"></script>
+   <script src="{{url_for('static', filename='css/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/glightbox/js/glightbox.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/isotope-layout/isotope.pkgd.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/swiper/swiper-bundle.min.js')}}"></script>
+   <script src="{{url_for('static', filename='css/quill/quill.min.js')}}"></script>
+   <script src="https://kit.fontawesome.com/e3bdbb5c7f.js" crossorigin="anonymous"></script>
+   <script src="{{url_for('static', filename='js/vendor_js/landingPagejquery-1.12.4.min.js')}}"></script>
